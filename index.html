@@ -332,7 +332,21 @@ window.OneSignalDeferred.push(async function(OneSignal) {
     <div class="title" id="shirt-card-title">Rise Up Shirt Order</div>
     <div class="desc" id="shirt-card-desc">$23 • Choose your size and submit payment receipt</div>
   </button>
+  <button class="card" id="youth-mass-signup-open" type="button" style="width:100%;margin-top:12px">
+    <div class="icon">⛪</div>
+    <div class="title" id="youth-mass-signup-card-title">Youth Mass – Sign Up to Serve</div>
+    <div class="desc" id="youth-mass-signup-card-desc">Choose your role for upcoming Youth Masses</div>
+  </button>
   <button class="close" data-close="quick-actions-modal" id="quick-actions-back">← Back</button>
+</div></div>
+
+<div id="youth-mass-signup-modal" class="modal"><div class="sheet" style="text-align:center">
+  <h2 id="youth-mass-signup-title">Youth Mass – Sign Up to Serve</h2>
+  <p id="youth-mass-signup-intro">Choose how you would like to help at our upcoming Youth Masses.</p>
+  <img src="youth-mass-signup-qr.png" alt="SignUpGenius QR code for Youth Mass volunteer roles" style="display:block;width:min(320px,90%);height:auto;margin:18px auto;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--border)">
+  <p id="youth-mass-signup-qr-note" style="font-size:13px">Scan this QR code with another device, or tap the button below.</p>
+  <a class="submit" id="youth-mass-signup-link" href="https://www.signupgenius.com/go/10C0444AEA72FA5FDCF8-67535460-youth#/" target="_blank" rel="noopener noreferrer">SIGN UP NOW</a>
+  <button class="close" data-close="youth-mass-signup-modal" id="youth-mass-signup-back">← Back</button>
 </div></div>
 
 <div id="shirt-order-modal" class="modal"><div class="sheet">
@@ -947,6 +961,13 @@ function setLanguage(lang){
   // Quick Actions / Shirt Order
   txt(document.getElementById('quick-actions-title'),t.quickTitle);
   txt(document.getElementById('quick-actions-intro'),t.quickIntro);
+  const massSignupCopy={
+    en:['Youth Mass – Sign Up to Serve','Choose your role for upcoming Youth Masses','Youth Mass – Sign Up to Serve','Choose how you would like to help at our upcoming Youth Masses.','Scan this QR code with another device, or tap the button below.','SIGN UP NOW'],
+    es:['Misa Juvenil – Inscríbete para servir','Elige tu función en las próximas Misas Juveniles','Misa Juvenil – Inscríbete para servir','Elige cómo te gustaría ayudar en nuestras próximas Misas Juveniles.','Escanea este código QR con otro dispositivo o toca el botón de abajo.','INSCRIBIRME'],
+    pt:['Missa Jovem – Inscreva-se para servir','Escolha sua função nas próximas Missas Jovens','Missa Jovem – Inscreva-se para servir','Escolha como você gostaria de ajudar nas próximas Missas Jovens.','Escaneie este QR Code com outro aparelho ou toque no botão abaixo.','INSCREVER-ME']
+  }[lang] || [];
+  ['youth-mass-signup-card-title','youth-mass-signup-card-desc','youth-mass-signup-title','youth-mass-signup-intro','youth-mass-signup-qr-note','youth-mass-signup-link'].forEach((id,i)=>txt(document.getElementById(id),massSignupCopy[i]));
+
   txt(document.getElementById('shirt-card-title'),t.shirtCard);
   txt(document.getElementById('shirt-card-desc'),t.shirtCardDesc);
   txt(document.getElementById('shirt-title'),t.shirtTitle);
@@ -1179,6 +1200,7 @@ document.getElementById('steub-interest-form').addEventListener('submit',async e
 
 document.getElementById('fundraisers').addEventListener('click',()=>{refreshFundraiserText();fundModal.classList.add('open');});
 document.getElementById('quick-actions').addEventListener('click',()=>quickActionsModal.classList.add('open'));
+document.getElementById('youth-mass-signup-open').addEventListener('click',()=>{quickActionsModal.classList.remove('open');document.getElementById('youth-mass-signup-modal').classList.add('open');});
 document.getElementById('shirt-order-open').addEventListener('click',()=>{quickActionsModal.classList.remove('open');shirtOrderModal.classList.add('open');});
 document.getElementById('shirt-success-close').addEventListener('click',()=>{shirtOrderModal.classList.remove('open');document.getElementById('shirt-success').classList.add('hidden');document.getElementById('shirt-form-wrap').classList.remove('hidden');});
 
@@ -1595,7 +1617,7 @@ document.getElementById('view-events').addEventListener('click',()=>{
   openEvents();
 });
 
-[infoModal,joinModal,eventsModal,steubModal,fundModal,quickActionsModal,shirtOrderModal,donationsModal,knowModal,documentsModal,installModal,parentRegisterModal,updatesModal,rsvpModal,notifyModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+[infoModal,joinModal,eventsModal,steubModal,fundModal,quickActionsModal,document.getElementById('youth-mass-signup-modal'),shirtOrderModal,donationsModal,knowModal,documentsModal,installModal,parentRegisterModal,updatesModal,rsvpModal,notifyModal].forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
 
 
 
