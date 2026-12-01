@@ -279,6 +279,13 @@ window.OneSignalDeferred.push(async function(OneSignal) {
 <div id="events-modal" class="modal"><div class="sheet">
   <h2>Upcoming Events</h2>
   <p>See what's coming up at Rise Up.</p>
+  <article id="december-agenda" class="event-card" hidden style="margin-top:14px;border:1px solid #b69a55;background:#fffaf0">
+    <div class="event-body">
+      <h3 id="december-agenda-title" class="event-title"></h3>
+      <p id="december-agenda-desc" class="event-meta"></p>
+      <a id="december-agenda-link" class="events-btn" target="_blank" rel="noopener" style="background:#24543e"></a>
+    </div>
+  </article>
   <div id="events-list" class="event-list"><div class="loading">Loading events…</div></div>
   <button class="close" data-close="events-modal">Close</button>
 </div></div>
@@ -1063,6 +1070,7 @@ function setLanguage(lang){
   });
 
   window.riseUpLang=lang;
+  refreshDecemberAgenda();
   try{ refreshNotificationText(); }catch(e){ console.warn('Notification text refresh skipped',e); }
   try{localStorage.setItem('riseUpLang',lang)}catch(e){}
 }
@@ -1304,7 +1312,22 @@ document.getElementById('rsvp-success-close').addEventListener('click',()=>{
   setTimeout(openEvents,0);
 });
 
+function refreshDecemberAgenda(){
+  const card=document.getElementById('december-agenda');
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  card.hidden=today>'2026-12-31';
+  const parent=document.body.classList.contains('parent-mode');
+  const lang=parent && ['en','es','pt'].includes(window.riseUpLang) ? window.riseUpLang : 'en';
+  const copy={en:['December 2026 — Parent Agenda','Christmas activities, dates and sign-ups','OPEN AGENDA (PDF)'],es:['Diciembre 2026 — Agenda para padres','Actividades navideñas, fechas e inscripciones','ABRIR AGENDA (PDF)'],pt:['Dezembro 2026 — Agenda dos pais','Atividades natalinas, datas e inscrições','ABRIR AGENDA (PDF)']}[lang];
+  document.getElementById('december-agenda-title').textContent=parent?copy[0]:'December 2026 — Youth Agenda';
+  document.getElementById('december-agenda-desc').textContent=copy[1];
+  const link=document.getElementById('december-agenda-link');
+  link.textContent=copy[2];
+  link.href=parent?'december-parents-'+lang+'.pdf':'december-youth-en.pdf';
+}
+
 async function openEvents(){
+  refreshDecemberAgenda();
   const list=document.getElementById('events-list');
   eventsModal.classList.add('open');
   list.innerHTML='<div class="loading">'+translations[window.riseUpLang||'en'].loading+'</div>';
